@@ -1,0 +1,86 @@
+# Unidad 3 — Auditoría, trazabilidad y gobierno práctico de datos
+# Gestión de Seguridad y Desempeño de Bases de Datos (DBA) · FIC · UAS
+#
+# Uso:   docker compose up -d
+# Reset: docker compose down -v && docker compose up -d
+#
+# IMPORTANTE (tema 3.2, prioridad de la configuración):
+# este archivo NO pasa parámetros de bitácora con "-c" al servidor PostgreSQL.
+# Si lo hiciera, ALTER SYSTEM no surtiría efecto sobre esos parámetros.
+
+name: dba-u3
+
+services:
+  postgres:
+    build: ./postgres
+    image: dba-u3/postgres:16-pgaudit
+    container_name: u3-postgres
+    hostname: pg-comercial
+    environment:
+      POSTGRES_PASSWORD: Postgres_Practica_2026   # contraseña de práctica
+      POSTGRES_DB: comercial
+      TZ: UTC
+    ports:
+      - "127.0.0.1:5433:5432"     # 5433 en tu equipo para no chocar con un PostgreSQL nativo
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./postgres/initdb:/docker-entrypoint-initdb.d:ro
+      - ./practicas:/practicas:ro
+      - ./evidencias:/evidencias
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d comercial"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mongo:
+    image: mongo:7
+    container_name: u3-mongo
+    hostname: mongo-comercial
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: Admin_Practica_2026   # contraseña de práctica
+      MONGO_INITDB_DATABASE: comercial
+      TZ: UTC
+    ports:
+      - "127.0.0.1:27018:27017"   # 27018 en tu equipo para no chocar con un MongoDB nativo
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo/initdb:/docker-entrypoint-initdb.d:ro
+      - ./practicas:/practicas:ro
+      - ./evidencias:/evidencias
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # ------------------------------------------------------------------
+  # OPCIONAL: interfaz gráfica para PostgreSQL. No arranca por defecto.
+  #   docker compose --profile gui up -d     ->  http://localhost:5050
+  # Las prácticas se hacen con psql: pgAdmin es solo para VISUALIZAR.
+  # Ojo: pgAdmin entra por RED (regla host ... scram-sha-256) y aparece
+  # en la bitácora como app=pgAdmin 4 ... con muchas consultas propias.
+  # ------------------------------------------------------------------
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: u3-pgadmin
+    profiles: ["gui"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: alumno@info.uas.edu.mx
+      PGADMIN_DEFAULT_PASSWORD: Pgadmin_Practica_2026   # contraseña de práctica
+      PGADMIN_CONFIG_SERVER_MODE: "False"               # modo escritorio: sin pantalla de login
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pg_data:
+  mongo_data:
+  pgadmin_data:

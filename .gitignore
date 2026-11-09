@@ -1,0 +1,6 @@
+# Las exportaciones de evidencias se generan localmente.
+# Si tu entrega se hace por Merge Request, tu profesor te indicará qué archivos subir
+# (normalmente EXPEDIENTE.md y SHA256SUMS; nunca bitácoras sin revisar).
+evidencias/*
+!evidencias/README.md
+.DS_Store

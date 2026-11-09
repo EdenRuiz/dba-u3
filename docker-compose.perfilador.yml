@@ -1,0 +1,15 @@
+# Variante opcional (práctica 05, paso 12): perfilador persistente en MongoDB.
+#
+# Arranca mongod con un archivo de configuración que fija operationProfiling.
+# Así el nivel del perfilador ya no vuelve a 0 al reiniciar.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.perfilador.yml up -d
+#
+# Para volver a la configuración normal:
+#   docker compose up -d
+
+services:
+  mongo:
+    command: ["--config", "/etc/mongo/mongod.conf"]
+    volumes:
+      - ./mongo/mongod.conf:/etc/mongo/mongod.conf:ro

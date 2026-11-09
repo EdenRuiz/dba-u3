@@ -1,0 +1,24 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "U3 · comercial (postgres)",
+      "Group": "Unidad 3",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "comercial",
+      "Username": "postgres",
+      "SSLMode": "prefer",
+      "Comment": "Contraseña de práctica: Postgres_Practica_2026"
+    },
+    "2": {
+      "Name": "U3 · comercial (app_ventas)",
+      "Group": "Unidad 3",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "comercial",
+      "Username": "app_ventas",
+      "SSLMode": "prefer",
+      "Comment": "Simula a la aplicación. Contraseña: Ventas_Practica_2026"
+    }
+  }
+}
