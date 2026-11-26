@@ -21,7 +21,7 @@ services:
       POSTGRES_DB: comercial
       TZ: UTC
     ports:
-      - "127.0.0.1:5433:5432"     # 5433 en tu equipo para no chocar con un PostgreSQL nativo
+      - "127.0.0.1:5435:5432"     # 5433 en tu equipo para no chocar con un PostgreSQL nativo
     volumes:
       - pg_data:/var/lib/postgresql/data
       - ./postgres/initdb:/docker-entrypoint-initdb.d:ro
