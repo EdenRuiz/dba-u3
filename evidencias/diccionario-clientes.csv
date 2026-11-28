@@ -1,0 +1,8 @@
+columna,tipo,longitud,acepta_nulos,descripcion
+id,bigint,,NO,
+nombre,character varying,120,NO,
+correo,character varying,120,NO,
+rfc,character varying,13,YES,
+telefono,character varying,15,YES,
+ciudad,character varying,60,YES,
+segmento,character varying,20,YES,

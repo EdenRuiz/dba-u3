@@ -1,0 +1,6 @@
+id_catalogo,conjunto,motor,ubicacion,propietario,custodio,usuarios,clasificacion,datos_personales,finalidad,conservacion
+CAT-01,Clientes,PostgreSQL 16,comercial.public.clientes,Gerencia Comercial,DBA,"app_ventas (ventas), soporte_ana (consulta)",Confidencial,t,Facturación y contacto con clientes,Según POL-03
+CAT-02,Auditoría de clientes,PostgreSQL 16,comercial.auditoria.cambios_clientes,Por definir,DBA,Auditoría interna,Confidencial,t,Evidencia de cambios en clientes,Plazo a confirmar con el área jurídica
+CAT-03,Registro de cambios,PostgreSQL 16,comercial.gobierno.solicitudes_cambio,Comité de cambios,DBA,"Comité de cambios, auditoría",Interna,f,Autorización de cambios en producción,Según POL-06
+CAT-04,Clientes (tienda),MongoDB 7 Community,comercial.clientes,Por definir,DBA,app_ventas (tienda en línea),Confidencial,t,Tienda en línea,Según POL-03
+CAT-05,Perfilado,MongoDB 7 Community,comercial.system.profile,Por definir,DBA,DBA,Confidencial,t,Diagnóstico de operaciones (desempeño),"No sirve para conservar: 1 MB, se sobrescribe"
